@@ -3,1366 +3,2366 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PRACTICE APP</title>
-    <!-- ✅ PWA Essentials -->
-    <link rel="manifest" href="manifest.json">
-    <link rel="icon" href="icon.png">
-    <meta name="theme-color" content="#0f1724">
-    <style>
-        :root {
-            --bg: #0f1724;
-            --card: #0b1220;
-            --muted: #93a0b3;
-            --accent: #7c3aed;
-            --glass: rgba(255, 255, 255, 0.03);
-            --correct: #10b981;
-            --incorrect: #ef4444;
-            --selected: #3b82f6;
-        }
+    <title>Mock Test Pro - Enhanced</title>
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#06b6d4">
 
+    <style>
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg: #0b1020;
+            --card: #0f1724;
+            --text: #e6eef8;
+            --muted: #98a4b3;
+            --primary: #06b6d4;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --border: #24303f;
+            --bg-secondary: #0b1220;
+            --shadow: 0 6px 18px rgba(2, 6, 23, 0.6);
+            --border-radius: 12px;
+        }
+
+        [data-theme="light"] {
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --primary: #4f46e5;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --border: #e5e7eb;
+            --bg-secondary: #f1f5f9;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
         }
 
         body {
-            font-family: 'Inter', system-ui, Arial, sans-serif;
-            background: linear-gradient(180deg, #071129 0%, #051028 100%);
-            color: #e6eef8;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
             line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
             min-height: 100vh;
-            padding: 20px;
+            padding-bottom: 80px;
         }
 
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        header {
+        /* App Header */
+        .app-header {
+            background: var(--card);
+            padding: 12px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 24px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            flex-wrap: wrap;
-            gap: 16px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
         }
 
-        h1 {
-            font-size: 24px;
-            font-weight: 700;
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
-        .card {
-            background: var(--card);
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6);
-            margin-bottom: 20px;
-        }
-
-        .btn {
-            padding: 10px 16px;
+        .app-logo {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary), #8B5CF6);
             border-radius: 8px;
-            border: none;
-            background: linear-gradient(90deg, var(--accent), #5b21b6);
-            color: white;
-            cursor: pointer;
-            font-weight: 500;
-            transition: all 0.2s ease;
-            display: inline-flex;
+            display: flex;
             align-items: center;
             justify-content: center;
-        }
-
-        .btn:hover {
-            opacity: 0.9;
-            transform: translateY(-2px);
-        }
-
-        .btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .btn-danger {
-            background: #7c1b1b;
-        }
-
-        .btn-success {
-            background: var(--correct);
-        }
-
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 14px;
-            color: var(--muted);
-        }
-
-        input, select, textarea {
-            width: 100%;
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            background: var(--glass);
-            color: inherit;
-            font-family: inherit;
-        }
-
-        textarea {
-            min-height: 200px;
-            resize: vertical;
-        }
-
-        .tab-container {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-
-        .tab {
-            padding: 10px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            background: rgba(255, 255, 255, 0.05);
-            transition: all 0.2s ease;
-        }
-
-        .tab.active {
-            background: linear-gradient(90deg, var(--accent), #5b21b6);
-        }
-
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        .question {
-            margin-bottom: 20px;
-            padding: 16px;
-            border-radius: 8px;
-            background: linear-gradient(0deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
-        }
-
-        .options {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-top: 16px;
-        }
-
-        .option {
-            padding: 12px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.03);
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .option:hover {
-            background: rgba(255, 255, 255, 0.06);
-        }
-
-        .option.selected {
-            background: var(--selected);
             color: white;
+            font-weight: bold;
+            font-size: 16px;
         }
 
-        .option.correct {
-            background: var(--correct);
-            color: white;
-        }
-
-        .option.incorrect {
-            background: var(--incorrect);
-            color: white;
-        }
-
-        .navigation {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 20px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .timer {
+        .app-title {
             font-size: 18px;
             font-weight: 700;
-            color: var(--accent);
-            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .header-right {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 12px;
         }
 
-        .progress-bar {
-            height: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 4px;
-            overflow: hidden;
-            margin-bottom: 20px;
-        }
-
-        .progress {
-            height: 100%;
-            background: linear-gradient(90deg, var(--accent), #5b21b6);
-            border-radius: 4px;
-            transition: width 0.3s ease;
-        }
-
-        .results-summary {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .score {
-            font-size: 48px;
-            font-weight: 700;
-            margin: 10px 0;
-            color: var(--accent);
-        }
-
-        .result-details {
-            margin-top: 20px;
-        }
-
-        .explanation {
-            margin-top: 12px;
-            padding: 12px;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 8px;
-            font-size: 14px;
+        .menu-toggle {
+            background: none;
+            border: none;
+            font-size: 24px;
             color: var(--muted);
-        }
-
-        .history-item {
-            padding: 16px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.03);
-            margin-bottom: 12px;
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        .notification {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            padding: 12px 20px;
-            border-radius: 8px;
-            background: var(--accent);
-            color: white;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-            transform: translateX(100%);
-            transition: transform 0.3s ease;
-            z-index: 1000;
-        }
-
-        .notification.show {
-            transform: translateX(0);
-        }
-
-        .question-count {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .question-count input {
-            width: 80px;
-        }
-
-        .bank-info {
-            margin-top: 10px;
-            padding: 10px;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 8px;
-            font-size: 14px;
-            color: var(--muted);
-        }
-
-        .result-question {
-            margin-bottom: 24px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .result-actions {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            margin-top: 30px;
-            flex-wrap: wrap;
-        }
-
-        .question-grid-toggle {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: linear-gradient(90deg, var(--accent), #5b21b6);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-            z-index: 100;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.2s;
         }
 
-        .question-grid {
-            display: none;
-            position: fixed;
-            bottom: 80px;
+        .menu-toggle:hover {
+            background: var(--bg-secondary);
+            color: var(--primary);
+        }
+
+        /* Menu Dropdown */
+        .menu-dropdown {
+            position: absolute;
+            top: 100%;
             right: 20px;
             background: var(--card);
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6);
-            z-index: 100;
-            max-width: 300px;
-            max-height: 300px;
-            overflow-y: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            display: none;
+            min-width: 220px;
+            z-index: 200;
+            overflow: hidden;
+            margin-top: 8px;
         }
 
-        .question-grid.active {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
+        .menu-dropdown.show {
+            display: block;
+            animation: slideDown 0.2s ease;
         }
 
-        .grid-item {
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.05);
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .grid-item:hover {
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .grid-item.current {
-            background: var(--selected);
-        }
-
-        .grid-item.answered {
-            background: var(--correct);
-        }
-
-        .grid-item.viewed {
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        .review-options {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 10px;
-            }
-            header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .tab-container {
-                flex-wrap: wrap;
-            }
-            .navigation {
-                flex-direction: column;
-            }
-            .btn {
-                width: 100%;
-            }
-            .question-grid {
-                right: 10px;
-                left: 10px;
-                max-width: none;
-            }
-            .question-grid-toggle {
-                bottom: 70px;
-                right: 10px;
-            }
-        }
-
-        .question-container {
-            transition: opacity 0.3s ease;
-        }
-
-        .fade-in {
-            animation: fadeIn 0.3s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .install-btn {
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            z-index: 100;
-            display: none;
+        .menu-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-secondary);
         }
-        
-        .pwa-fix-note {
-            padding: 10px;
-            margin: 10px 0;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 8px;
+
+        .menu-header h3 {
+            color: var(--primary);
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .menu-item {
+            display: block;
+            padding: 12px 20px;
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.2s;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item:hover {
+            background: var(--bg-secondary);
+            color: var(--primary);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            z-index: 100;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            padding: 8px 12px;
+            color: var(--muted);
+            cursor: pointer;
+            min-width: 60px;
+            transition: all 0.2s;
+            border-radius: 12px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            background: rgba(79, 70, 229, 0.1);
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        /* Screen Management */
+        .screen {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border);
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-secondary);
+        }
+
+        .card-header h2 {
+            margin: 0 0 8px 0;
+            color: var(--primary);
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        /* Dashboard */
+        .dashboard-hero {
+            background: linear-gradient(135deg, var(--primary), #8B5CF6);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0 0 4px 0;
+        }
+
+        .hero-text p {
+            opacity: 0.9;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-size: 20px;
+            font-weight: bold;
+            display: block;
+        }
+
+        .hero-stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        /* Action Cards */
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .action-card {
+            background: var(--card);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: var(--shadow);
+        }
+
+        .action-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .action-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .action-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+            color: var(--text);
+        }
+
+        .action-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* Test Interface */
+        .test-container {
+            max-height: 100vh;
+            overflow: hidden;
+        }
+
+        .test-header {
+            background: var(--card);
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .test-progress {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .progress-ring {
+            position: relative;
+            width: 40px;
+            height: 40px;
+        }
+
+        .progress-circle {
+            width: 40px;
+            height: 40px;
+            transform: rotate(-90deg);
+        }
+
+        .progress-bg {
+            fill: none;
+            stroke: var(--border);
+            stroke-width: 3;
+        }
+
+        .progress-fill {
+            fill: none;
+            stroke: var(--success);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 113;
+            stroke-dashoffset: 113;
+            transition: stroke-dashoffset 0.3s ease;
+        }
+
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 11px;
+            font-weight: bold;
+            color: var(--text);
+        }
+
+        .test-timer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-secondary);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .test-timer.warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .test-timer.critical {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error);
+            animation: pulse 1s infinite;
+        }
+
+        .test-timer.paused {
+            background: rgba(139, 92, 246, 0.2);
+            color: #8B5CF6;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .test-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .test-action-btn {
+            background: var(--bg-secondary);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 18px;
+        }
+
+        .test-action-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .test-action-btn.active {
+            background: var(--warning);
+            color: white;
+        }
+
+        /* Question Container */
+        .question-container {
+            padding: 20px;
+            max-height: calc(100vh - 200px);
+            overflow-y: auto;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .question-number {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .question-time-left {
+            background: var(--warning);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .question-time-left.critical {
+            background: var(--error);
+            animation: pulse 1s infinite;
+        }
+
+        .question-time-left.bonus {
+            background: var(--success);
+        }
+
+        .question-marks {
             font-size: 14px;
             color: var(--muted);
         }
+
+        .question-text {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            color: var(--text);
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 80px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--card);
+        }
+
+        .option-item:hover {
+            border-color: var(--primary);
+            background: rgba(79, 70, 229, 0.05);
+        }
+
+        .option-item.selected {
+            border-color: var(--primary);
+            background: rgba(79, 70, 229, 0.1);
+        }
+
+        .option-item.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .option-marker {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .option-item.selected .option-marker {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .option-text {
+            flex: 1;
+            line-height: 1.5;
+        }
+
+        /* Test Controls */
+        .test-controls {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            padding: 16px 20px;
+            z-index: 50;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .control-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .control-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .control-btn {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .control-btn.primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .control-btn.secondary {
+            background: var(--bg-secondary);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .control-btn.warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .control-btn.danger {
+            background: var(--error);
+            color: white;
+        }
+
+        .control-btn.success {
+            background: var(--success);
+            color: white;
+        }
+
+        .control-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .nav-btn {
+            background: var(--bg-secondary);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 12px 20px;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--card);
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow);
+            animation: modalSlideUp 0.3s ease;
+        }
+
+        @keyframes modalSlideUp {
+            from { transform: translateY(50px); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--muted);
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-btn:hover {
+            background: var(--bg-secondary);
+        }
+
+        /* Question Palette */
+        .palette-legend {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+
+        .legend-color.answered { background: var(--success); }
+        .legend-color.marked { background: var(--warning); }
+        .legend-color.visited { background: var(--error); }
+        .legend-color.unvisited { background: var(--border); }
+
+        .question-grid {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+            gap: 12px;
+        }
+
+        .question-grid-btn {
+            aspect-ratio: 1;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg-secondary);
+            color: var(--text);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .question-grid-btn.answered {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .question-grid-btn.marked {
+            background: var(--warning);
+            color: white;
+            border-color: var(--warning);
+        }
+
+        .question-grid-btn.visited {
+            background: var(--error);
+            color: white;
+            border-color: var(--error);
+        }
+
+        .question-grid-btn.current {
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.3);
+        }
+
+        .palette-summary {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            background: var(--bg-secondary);
+        }
+
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            text-align: center;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .stat-count {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius);
+            background: var(--card);
+            color: var(--text);
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-secondary { background: var(--bg-secondary); color: var(--text); border: 1px solid var(--border); }
+        .btn-success { background: var(--success); color: white; }
+        .btn-danger { background: var(--error); color: white; }
+
+        .copy-btn {
+            background: var(--warning);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .copy-btn:hover { background: #d97706; }
+
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: var(--card);
+            color: var(--text);
+            padding: 16px 24px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border: 2px solid var(--border);
+            z-index: 1001;
+            opacity: 0;
+            transition: all 0.3s ease;
+            max-width: 90vw;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .notification.success { border-color: var(--success); color: var(--success); }
+        .notification.error { border-color: var(--error); color: var(--error); }
+        .notification.warning { border-color: var(--warning); color: var(--warning); }
+
+        /* Bonus Time Indicator */
+        .bonus-time-indicator {
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .bonus-time-indicator.show {
+            display: flex;
+        }
+
+        /* Test Paused Overlay */
+        .paused-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .paused-overlay.show {
+            display: flex;
+        }
+
+        .paused-text {
+            font-size: 32px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .paused-subtext {
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        /* Force Time Mode */
+        .force-time-mode .nav-btn {
+            display: none;
+        }
+
+        .question-expired .options-container {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        /* Test fullscreen */
+        .test-fullscreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--bg-secondary);
+            z-index: 9999;
+        }
+
+        .test-fullscreen .app-header,
+        .test-fullscreen .bottom-nav {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .test-controls { padding: 12px 16px; }
+            .control-btn { padding: 10px 12px; font-size: 13px; }
+            .question-container { padding: 16px; max-height: calc(100vh - 300px); }
+            .action-grid { grid-template-columns: repeat(2, 1fr); }
+        }
     </style>
 </head>
-<body>
-    <div class="container">
-        <header>
-            <h1>PRACTICE APP</h1>
-            <div class="tab-container">
-                <div class="tab active" data-tab="setup">Test Setup</div>
-                <div class="tab" data-tab="questions">Question Bank</div>
-                <div class="tab" data-tab="history">History</div>
-            </div>
-        </header>
+<body data-theme="dark">
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <span id="notification-text"></span>
+    </div>
 
-        <!-- Setup Tab -->
-        <div class="tab-content active" id="setup-tab">
-            <div class="card">
-                <h2>Test Configuration</h2>
-                <div class="pwa-fix-note">
-                    If buttons don't work after installation, try refreshing the app or check browser permissions.
+    <!-- Paused Overlay -->
+    <div class="paused-overlay" id="paused-overlay">
+        <div class="paused-text">⏸️ Test Paused</div>
+        <div class="paused-subtext">Click Resume to continue</div>
+        <button class="btn btn-primary" onclick="togglePause()" style="font-size: 18px; padding: 16px 32px;">▶️ Resume Test</button>
+    </div>
+
+    <!-- App Header -->
+    <header class="app-header">
+        <div class="header-left">
+            <div class="app-logo">📚</div>
+            <h1 class="app-title">Mock Test Pro</h1>
+        </div>
+        <div class="header-right">
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+        
+        <div class="menu-dropdown" id="menu-dropdown">
+            <div class="menu-header">
+                <h3>Mock Test Pro</h3>
+            </div>
+            <button class="menu-item" onclick="showScreen('dashboard')">🏠 Dashboard</button>
+            <button class="menu-item" onclick="showScreen('my-tests')">📝 My Tests</button>
+            <button class="menu-item" onclick="showScreen('results')">📊 Results</button>
+            <hr style="margin: 8px 0; border: none; border-top: 1px solid var(--border);">
+            <button class="menu-item" onclick="toggleTheme()">
+                <span id="theme-icon">☀️</span> Toggle Theme
+            </button>
+        </div>
+    </header>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="showScreen('dashboard')">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" onclick="showScreen('my-tests')">
+            <span class="nav-icon">📝</span>
+            <span class="nav-label">Tests</span>
+        </button>
+        <button class="nav-item" onclick="showScreen('results')">
+            <span class="nav-icon">📊</span>
+            <span class="nav-label">Results</span>
+        </button>
+    </nav>
+
+    <!-- Dashboard Screen -->
+    <div class="screen active" id="dashboard-screen">
+        <div class="dashboard-hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Welcome to Mock Test Pro!</h1>
+                    <p>Ready to ace your next test?</p>
                 </div>
-                <div class="form-group">
-                    <label for="quizName">Test Name</label>
-                    <input type="text" id="quizName" placeholder="Enter test name" value="Practice Test">
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-number" id="hero-tests">0</span>
+                    <span class="hero-stat-label">Tests Taken</span>
                 </div>
-                <div class="form-group">
-                    <label for="numQuestions">Number of Questions</label>
-                    <div class="question-count">
-                        <input type="number" id="numQuestions" min="1" max="100" value="10">
-                        <span>Max available: <span id="maxQuestions">0</span></span>
+                <div class="hero-stat">
+                    <span class="hero-stat-number" id="hero-avg">0%</span>
+                    <span class="hero-stat-label">Average Score</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number" id="hero-best">0%</span>
+                    <span class="hero-stat-label">Best Score</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-grid">
+            <div class="action-card" onclick="showScreen('upload')">
+                <span class="action-icon">📄</span>
+                <h3>Create Test</h3>
+                <p>Upload questions & start</p>
+            </div>
+            <div class="action-card" onclick="showScreen('my-tests')">
+                <span class="action-icon">📚</span>
+                <h3>My Tests</h3>
+                <p>Access saved tests</p>
+            </div>
+            <div class="action-card" onclick="showScreen('results')">
+                <span class="action-icon">📈</span>
+                <h3>Results</h3>
+                <p>View performance</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Test Screen -->
+    <div class="screen" id="upload-screen">
+        <div class="card">
+            <div class="card-header">
+                <h2>Create New Test</h2>
+                <p>Upload questions in JSON format</p>
+            </div>
+            <div class="card-body">
+                <form id="test-form">
+                    <div class="form-group">
+                        <label class="form-label" for="test-title">Test Title</label>
+                        <input type="text" id="test-title" class="form-input" placeholder="Enter test title" required>
                     </div>
-                </div>
-                <div class="form-group">
-                    <label for="timeLimit">Time Limit (minutes)</label>
-                    <input type="number" id="timeLimit" min="1" value="10">
-                </div>
-                <button id="startTest" class="btn">Start Test</button>
-            </div>
-        </div>
-
-        <!-- Questions Tab -->
-        <div class="tab-content" id="questions-tab">
-            <div class="card">
-                <h2>Question Bank Management</h2>
-                <div class="form-group">
-                    <label for="questionBank">Question Bank (JSON format)</label>
-                    <textarea id="questionBank" placeholder='[{"q": "Question?", "options": ["Option1", "Option2", "Option3", "Option4"], "answer": 0, "explanation": "Explanation"}]'></textarea>
-                </div>
-                <div class="bank-info">
-                    <p>Total questions in bank: <span id="bankCount">0</span></p>
-                    <p>Format: Each question must have "q", "options" (array), "answer" (index), and "explanation"</p>
-                </div>
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <button id="loadBank" class="btn">Load Question Bank</button>
-                    <button id="addSample" class="btn btn-secondary">Add Sample Questions</button>
-                    <button id="exportBank" class="btn btn-secondary">Export Bank</button>
-                    <button id="importBank" class="btn btn-secondary">Import Bank</button>
-                    <input type="file" id="bankFile" accept=".json" style="display: none;">
-                </div>
-            </div>
-        </div>
-
-        <!-- History Tab -->
-        <div class="tab-content" id="history-tab">
-            <div class="card">
-                <h2>Test History</h2>
-                <div id="historyList"></div>
-                <div style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
-                    <button id="clearHistory" class="btn btn-danger">Clear History</button>
-                    <button id="exportHistory" class="btn btn-secondary">Export History</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Test Interface -->
-        <div id="test-interface" class="hidden">
-            <div class="card">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap;">
-                    <h2 id="currentQuizName">Test</h2>
-                    <div class="timer" id="timer">10:00</div>
-                </div>
-                <div class="progress-bar">
-                    <div class="progress" id="progress" style="width: 0%"></div>
-                </div>
-                <div id="question-container" class="question-container">
-                    <!-- Question will be inserted here -->
-                </div>
-                <div class="navigation">
-                    <button id="prevQuestion" class="btn btn-secondary">Previous</button>
-                    <div>
-                        <span id="currentQuestionNumber">1</span> of <span id="totalQuestions">10</span>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="test-duration">Total Duration (minutes)</label>
+                        <input type="number" id="test-duration" class="form-input" value="60" min="5" required>
                     </div>
-                    <button id="nextQuestion" class="btn">Next</button>
-                    <button id="submitTest" class="btn btn-success">Submit Test</button>
-                </div>
-            </div>
 
-            <!-- Question Grid Toggle -->
-            <div class="question-grid-toggle" id="gridToggle">•••</div>
-            <div class="question-grid" id="questionGrid">
-                <!-- Grid items will be inserted here -->
+                    <div class="form-group">
+                        <label class="form-label">Force Time Mode</label>
+                        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="checkbox" id="force-time-mode" style="width: 18px; height: 18px;">
+                                <span>Enable</span>
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span>Time per question:</span>
+                                <input type="number" id="force-time-minutes" class="form-input" value="2" min="1" max="10" style="width: 80px;" disabled>
+                                <span>minutes</span>
+                            </div>
+                        </div>
+                        <small style="color: var(--muted); font-size: 12px; margin-top: 8px; display: block;">
+                            ⚡ Force Time Mode: Set custom time per question (1-10 min). Unused time carries over to next question!
+                        </small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="positive-marks">Positive Marks</label>
+                        <input type="number" id="positive-marks" class="form-input" value="4" min="1" step="0.25" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="negative-marks">Negative Marks</label>
+                        <input type="number" id="negative-marks" class="form-input" value="1" min="0" step="0.25" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="questions-json">
+                            Questions JSON
+                            <button type="button" class="copy-btn" onclick="copySampleJSON()">Copy Sample</button>
+                        </label>
+                        <textarea id="questions-json" class="form-input form-textarea" placeholder='Paste your questions JSON here...' required></textarea>
+                    </div>
+                    <div style="margin-top:8px; color:var(--muted); font-size:13px;">
+                        Copy the sample JSON (button) → paste into any AI and ask it to produce questions in the same format. Then paste result into the Questions JSON box.
+                    </div>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;">
+                        <button type="button" class="btn btn-primary" onclick="loadQuestions()">Create Test</button>
+                        <button type="button" class="btn btn-secondary" onclick="showScreen('dashboard')">Cancel</button>
+                    </div>
+                </form>
             </div>
         </div>
+    </div>
 
-        <!-- Results Interface -->
-        <div id="results-interface" class="hidden">
-            <div class="card">
-                <div class="results-summary">
-                    <h2>Test Results: <span id="resultQuizName">Practice Test</span></h2>
-                    <div class="score" id="finalScore">0/0</div>
-                    <p id="percentage">0%</p>
-                    <p id="resultDate">Date: </p>
-                </div>
-                <div class="review-options">
-                    <button class="btn btn-secondary active" data-filter="all">All Questions</button>
-                    <button class="btn btn-secondary" data-filter="correct">Correct Answers</button>
-                    <button class="btn btn-secondary" data-filter="incorrect">Incorrect Answers</button>
-                </div>
-                <div id="results-details">
-                    <!-- Results will be inserted here -->
-                </div>
-                <div class="result-actions">
-                    <button id="reviewTest" class="btn">Review Answers</button>
-                    <button id="newTest" class="btn">New Test</button>
-                    <button id="saveResult" class="btn btn-secondary">Save Results</button>
+    <!-- Test Preview Screen -->
+    <div class="screen" id="preview-screen">
+        <div class="card">
+            <div class="card-header">
+                <h2 id="preview-title">Test Preview</h2>
+                <p>Review test settings before starting</p>
+            </div>
+            <div class="card-body">
+                <div id="test-preview-info"></div>
+                <div style="display: flex; gap: 12px; justify-content: center; margin-top: 20px; flex-wrap: wrap;">
+                    <button class="btn btn-primary" onclick="startTest()">🚀 Start Test</button>
+                    <button class="btn btn-secondary" onclick="showScreen('upload')">← Back to Edit</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="notification" id="notification">Operation successful!</div>
-    <button id="installBtn" class="btn install-btn">Install App</button>
+    <!-- Test Screen -->
+    <div class="screen" id="test-screen">
+        <div class="test-container">
+            <div class="test-header">
+                <div class="test-progress">
+                    <div class="progress-ring">
+                        <svg class="progress-circle">
+                            <circle class="progress-bg" cx="20" cy="20" r="18"></circle>
+                            <circle class="progress-fill" cx="20" cy="20" r="18" id="progress-circle"></circle>
+                        </svg>
+                        <span class="progress-text" id="progress-text">1/10</span>
+                    </div>
+                </div>
+                
+                <div class="test-timer" id="main-timer">
+                    <span>⏱️</span>
+                    <span id="timer-display">60:00</span>
+                </div>
+
+                <div class="bonus-time-indicator" id="bonus-time-indicator">
+                    🎁 +<span id="bonus-time-display">0</span>s bonus
+                </div>
+                
+                <div class="test-actions">
+                    <button class="test-action-btn" id="pause-btn" onclick="togglePause()" title="Pause Test">⏸️</button>
+                    <button class="test-action-btn" onclick="openQuestionPalette()" title="Question Palette">📋</button>
+                </div>
+            </div>
+            
+            <div class="question-container" id="question-container">
+                <div class="question-header">
+                    <span class="question-number" id="question-number">Question 1</span>
+                    <span class="question-time-left" id="question-timer" style="display: none;">2:00</span>
+                    <span class="question-marks" id="question-marks">+4, -1</span>
+                </div>
+                
+                <div class="question-text" id="question-text">
+                    Loading question...
+                </div>
+                
+                <div class="options-container" id="options-container">
+                    <!-- Options populated dynamically -->
+                </div>
+            </div>
+            
+            <div class="test-controls">
+                <div class="control-row">
+                    <button class="control-btn secondary" onclick="clearResponse()">🗑️ Clear</button>
+                    <button class="control-btn warning" onclick="markForReview()">🏷️ Mark</button>
+                    <button class="control-btn primary" onclick="saveAndNext()">✓ Save & Next</button>
+                </div>
+                <div class="control-row" id="navigation-controls">
+                    <button class="nav-btn" onclick="previousQuestion()" id="prev-btn">← Previous</button>
+                    <button class="control-btn danger" onclick="confirmSubmit()" id="submit-btn">Submit Test</button>
+                    <button class="nav-btn" onclick="nextQuestion()" id="next-btn">Next →</button>
+                </div>
+                <div class="control-row">
+                    <button class="control-btn secondary" onclick="exitTest()" style="flex: 0.5;">🚪 Exit Test</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Tests Screen -->
+    <div class="screen" id="my-tests-screen">
+        <div class="card">
+            <div class="card-header">
+                <h2>My Tests</h2>
+            </div>
+            <div class="card-body" id="my-tests-content">
+                <div style="text-align: center; padding: 20px;">Loading...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div class="screen" id="results-screen">
+        <div class="card">
+            <div class="card-header">
+                <h2>Test Results</h2>
+            </div>
+            <div class="card-body" id="results-content">
+                <div style="text-align: center; padding: 20px;">Loading...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question Palette Modal -->
+    <div class="modal" id="palette-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Question Palette</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="palette-legend">
+                <div class="legend-item"><div class="legend-color answered"></div> Answered</div>
+                <div class="legend-item"><div class="legend-color marked"></div> Marked</div>
+                <div class="legend-item"><div class="legend-color visited"></div> Visited</div>
+                <div class="legend-item"><div class="legend-color unvisited"></div> Not Visited</div>
+            </div>
+            <div class="question-grid" id="question-palette"></div>
+            <div class="palette-summary">
+                <div class="summary-stats">
+                    <div class="stat"><span class="stat-count" id="answered-count">0</span><span class="stat-label">Answered</span></div>
+                    <div class="stat"><span class="stat-count" id="marked-count">0</span><span class="stat-label">Marked</span></div>
+                    <div class="stat"><span class="stat-count" id="not-answered-count">0</span><span class="stat-label">Not Answered</span></div>
+                    <div class="stat"><span class="stat-count" id="unvisited-count">0</span><span class="stat-label">Not Visited</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script>
-        // DOM Elements
-        const tabs = document.querySelectorAll('.tab');
-        const tabContents = document.querySelectorAll('.tab-content');
-        const questionBankTextarea = document.getElementById('questionBank');
-        const loadBankBtn = document.getElementById('loadBank');
-        const addSampleBtn = document.getElementById('addSample');
-        const exportBankBtn = document.getElementById('exportBank');
-        const importBankBtn = document.getElementById('importBank');
-        const bankFileInput = document.getElementById('bankFile');
-        const startTestBtn = document.getElementById('startTest');
-        const testInterface = document.getElementById('test-interface');
-        const resultsInterface = document.getElementById('results-interface');
-        const historyList = document.getElementById('historyList');
-        const clearHistoryBtn = document.getElementById('clearHistory');
-        const exportHistoryBtn = document.getElementById('exportHistory');
-        const notification = document.getElementById('notification');
-        const bankCountEl = document.getElementById('bankCount');
-        const maxQuestionsEl = document.getElementById('maxQuestions');
-        const gridToggle = document.getElementById('gridToggle');
-        const questionGrid = document.getElementById('questionGrid');
-        const installBtn = document.getElementById('installBtn');
-
-        // State variables
-        let questionBank = [];
-        let currentTest = {
-            questions: [],
-            answers: [],
-            currentQuestionIndex: 0,
-            timeLimit: 0,
-            timeRemaining: 0,
-            timerInterval: null,
-            quizName: '',
-            viewedQuestions: new Set()
-        };
+        // ================== GLOBAL VARIABLES ==================
+        let currentTest = null;
+        let currentQuestion = 0;
+        let userAnswers = {};
+        let questionStatus = {};
+        let testTimer = null;
+        let questionTimer = null;
+        let timeRemaining = 0;
+        let questionTimeRemaining = 0;
+        let bonusTime = 0; // Accumulated bonus time from previous questions
+        let savedTests = [];
         let testResults = [];
-        let currentResult = null;
-        let deferredPrompt; // For PWA installation
+        let isPaused = false;
+        let forceTimeMode = false;
+        let forceTimeMinutes = 2;
+        let questionLocked = false;
 
-        // Initialize the app
-        function init() {
-            console.log('Initializing Quiz App...');
-            
-            // Check if we're running as an installed PWA
-            if (window.matchMedia('(display-mode: standalone)').matches || 
-                window.navigator.standalone === true) {
-                console.log('Running as installed PWA');
-                document.body.classList.add('pwa-mode');
-            }
-            
-            loadFromLocalStorage();
-            renderHistory();
+        // Sample JSON for copying
+        const sampleJSON = `[
+  {
+    "question": "What is 2 + 2?",
+    "options": ["2", "3", "4", "5"],
+    "correct": 2,
+    "explanation": "Basic addition: 2 + 2 = 4"
+  },
+  {
+    "question": "Which planet is known as the Red Planet?",
+    "options": ["Earth", "Venus", "Mars", "Jupiter"],
+    "correct": 2,
+    "explanation": "Mars is called the Red Planet due to its iron oxide surface."
+  },
+  {
+    "question": "What is the capital of France?",
+    "options": ["London", "Berlin", "Madrid", "Paris"],
+    "correct": 3,
+    "explanation": "Paris is the capital city of France."
+  }
+]`;
+
+        // ================== INITIALIZATION ==================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSavedData();
+            updateStats();
             setupEventListeners();
-            updateBankInfo();
-            
-// ✅ PWA FIX: This is the corrected code
-if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js') // <--- CORRECTED LINE
-        .then(reg => console.log('✅ Service Worker registered:', reg.scope))
-        .catch(err => console.error('❌ Service Worker failed:', err));
-}
+            showNotification('Welcome to Mock Test Pro!', 'success');
+        });
 
-            
-            // Listen for before install prompt
-            window.addEventListener('beforeinstallprompt', (e) => {
-                e.preventDefault();
-                deferredPrompt = e;
-                installBtn.style.display = 'block';
-            });
-
-            // Handle install button click
-            installBtn.addEventListener('click', async () => {
-                if (deferredPrompt) {
-                    deferredPrompt.prompt();
-                    const { outcome } = await deferredPrompt.userChoice;
-                    if (outcome === 'accepted') {
-                        installBtn.style.display = 'none';
-                    }
-                    deferredPrompt = null;
-                }
-            });
-            
-            // Add a global error handler to catch any issues
-            window.addEventListener('error', (e) => {
-                console.error('Global error:', e.error);
-                showNotification('An error occurred. Please refresh the app.');
-            });
-        }
-
-        // Load data from localStorage with fallback
-        function loadFromLocalStorage() {
-            try {
-                const savedBank = localStorage.getItem('quizQuestionBank');
-                const savedResults = localStorage.getItem('quizResults');
-                
-                if (savedBank) {
-                    questionBank = JSON.parse(savedBank);
-                    questionBankTextarea.value = JSON.stringify(questionBank, null, 2);
-                }
-                
-                if (savedResults) {
-                    testResults = JSON.parse(savedResults);
-                }
-            } catch (e) {
-                console.error('Error loading from localStorage:', e);
-                showNotification('Error loading saved data');
-                // Initialize with empty arrays if loading fails
-                questionBank = [];
-                testResults = [];
-            }
-        }
-
-        // Save data to localStorage with error handling
-        function saveToLocalStorage() {
-            try {
-                localStorage.setItem('quizQuestionBank', JSON.stringify(questionBank));
-                localStorage.setItem('quizResults', JSON.stringify(testResults));
-            } catch (e) {
-                console.error('Error saving to localStorage:', e);
-                showNotification('Error saving data. Storage might be full.');
-            }
-        }
-
-        // Update bank information
-        function updateBankInfo() {
-            bankCountEl.textContent = questionBank.length;
-            maxQuestionsEl.textContent = questionBank.length;
-            
-            // Update max attribute for question input
-            const numQuestionsInput = document.getElementById('numQuestions');
-            numQuestionsInput.setAttribute('max', questionBank.length);
-            
-            if (parseInt(numQuestionsInput.value) > questionBank.length) {
-                numQuestionsInput.value = questionBank.length;
-            }
-        }
-
-        // Set up event listeners with better error handling
         function setupEventListeners() {
-            console.log('Setting up event listeners...');
-            
-            // Tab navigation
-            tabs.forEach(tab => {
-                tab.addEventListener('click', () => {
-                    const tabId = tab.getAttribute('data-tab');
-                    
-                    // Update active tab
-                    tabs.forEach(t => t.classList.remove('active'));
-                    tabContents.forEach(tc => tc.classList.remove('active'));
-                    
-                    tab.classList.add('active');
-                    document.getElementById(`${tabId}-tab`).classList.add('active');
+            // Theme from localStorage
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.body.setAttribute('data-theme', savedTheme);
+                document.getElementById('theme-icon').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+            }
+
+            // Force time mode checkbox
+            const checkbox = document.getElementById('force-time-mode');
+            const minutesInput = document.getElementById('force-time-minutes');
+            if (checkbox && minutesInput) {
+                checkbox.addEventListener('change', () => {
+                    minutesInput.disabled = !checkbox.checked;
                 });
-            });
+            }
 
-            // Question bank management
-            loadBankBtn.addEventListener('click', loadQuestionBank);
-            addSampleBtn.addEventListener('click', addSampleQuestions);
-            exportBankBtn.addEventListener('click', exportQuestionBank);
-            importBankBtn.addEventListener('click', () => bankFileInput.click());
-            bankFileInput.addEventListener('change', importQuestionBank);
-
-            // Test management
-            startTestBtn.addEventListener('click', startTest);
-            
-            // Use event delegation for dynamically created elements
+            // Close modals on outside click
             document.addEventListener('click', (e) => {
-                if (e.target.id === 'prevQuestion') showPreviousQuestion();
-                if (e.target.id === 'nextQuestion') showNextQuestion();
-                if (e.target.id === 'submitTest') confirmSubmitTest();
-                if (e.target.id === 'reviewTest') reviewTest();
-                if (e.target.id === 'newTest') newTest();
-                if (e.target.id === 'saveResult') saveCurrentResult();
-                if (e.target.id === 'clearHistory') clearHistory();
-                if (e.target.id === 'exportHistory') exportHistory();
-                
-                // Option selection
-                if (e.target.classList.contains('option')) {
-                    const optionIndex = parseInt(e.target.getAttribute('data-index'));
-                    const questionIndex = currentTest.currentQuestionIndex;
-                    currentTest.answers[questionIndex] = optionIndex;
-                    
-                    // Update UI
-                    document.querySelectorAll('.option').forEach(opt => {
-                        opt.classList.remove('selected');
-                    });
-                    e.target.classList.add('selected');
-                    
-                    // Update question grid
-                    updateQuestionGrid();
+                if (e.target.classList.contains('modal')) {
+                    closeModal();
                 }
-                
-                // Filter buttons
-                if (e.target.hasAttribute('data-filter')) {
-                    const filter = e.target.getAttribute('data-filter');
-                    filterResults(filter);
-                    
-                    // Update active button
-                    document.querySelectorAll('.review-options button').forEach(b => {
-                        b.classList.remove('active');
-                    });
-                    e.target.classList.add('active');
-                }
-                
-                // Grid items
-                if (e.target.classList.contains('grid-item')) {
-                    const index = parseInt(e.target.getAttribute('data-index'));
-                    showQuestion(index);
-                    questionGrid.classList.remove('active');
+                if (!e.target.closest('.header-right') && !e.target.closest('.menu-dropdown')) {
+                    closeMenu();
                 }
             });
 
-            // Question grid toggle
-            gridToggle.addEventListener('click', (e) => {
-                e.stopPropagation();
-                toggleQuestionGrid();
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeModal();
             });
-
-            // Close question grid when clicking outside
-            document.addEventListener('click', (e) => {
-                if (!questionGrid.contains(e.target) && e.target !== gridToggle && 
-                    questionGrid.classList.contains('active')) {
-                    questionGrid.classList.remove('active');
-                }
-            });
-
-            // Update question bank info when textarea changes
-            questionBankTextarea.addEventListener('input', updateBankInfoFromTextarea);
-            
-            console.log('Event listeners setup complete');
         }
 
-        // Update bank info from textarea
-        function updateBankInfoFromTextarea() {
+        function loadSavedData() {
             try {
-                const bank = JSON.parse(questionBankTextarea.value);
-                if (Array.isArray(bank)) {
-                    bankCountEl.textContent = bank.length;
-                    maxQuestionsEl.textContent = bank.length;
-                }
+                savedTests = JSON.parse(localStorage.getItem('mockTests') || '[]');
+                testResults = JSON.parse(localStorage.getItem('testResults') || '[]');
             } catch (e) {
-                // Ignore parsing errors during typing
-            }
-        }
-
-        // Toggle question grid
-        function toggleQuestionGrid() {
-            questionGrid.classList.toggle('active');
-        }
-
-        // Load question bank from textarea
-        function loadQuestionBank() {
-            try {
-                const bank = JSON.parse(questionBankTextarea.value);
-                if (!Array.isArray(bank)) {
-                    throw new Error('Question bank must be an array');
-                }
-
-                // Validate each question
-                for (let i = 0; i < bank.length; i++) {
-                    const question = bank[i];
-                    if (!question.q || !question.options || !Array.isArray(question.options) || 
-                        question.answer === undefined || question.answer === null) {
-                        throw new Error(`Question ${i+1} is missing required fields`);
-                    }
-                }
-
-                questionBank = bank;
-                saveToLocalStorage();
-                updateBankInfo();
-                showNotification('Question bank loaded successfully');
-            } catch (e) {
-                showNotification('Error parsing question bank: ' + e.message);
-                console.error(e);
-            }
-        }
-
-        // Add sample questions
-        function addSampleQuestions() {
-            const sampleQuestions = [
-                {
-                    q: "What is 2 + 2?",
-                    options: ["3", "4", "5", "6"],
-                    answer: 1,
-                    explanation: "2 + 2 equals 4"
-                },
-                {
-                    q: "Which planet is known as the Red Planet?",
-                    options: ["Venus", "Mars", "Jupiter", "Saturn"],
-                    answer: 1,
-                    explanation: "Mars is often called the Red Planet due to its reddish appearance"
-                },
-                {
-                    q: "What is the capital of France?",
-                    options: ["Berlin", "Madrid", "Paris", "Rome"],
-                    answer: 2,
-                    explanation: "Paris is the capital city of France"
-                },
-                {
-                    q: "Which language is primarily used for web development?",
-                    options: ["Python", "JavaScript", "C++", "Java"],
-                    answer: 1,
-                    explanation: "JavaScript is the primary language for client-side web development"
-                },
-                {
-                    q: "What does HTML stand for?",
-                    options: [
-                        "Hyper Text Markup Language",
-                        "High Tech Modern Language",
-                        "Hyper Transfer Markup Language",
-                        "Home Tool Markup Language"
-                    ],
-                    answer: 0,
-                    explanation: "HTML stands for Hyper Text Markup Language"
-                }
-            ];
-
-            // Merge with existing bank
-            questionBank = [...questionBank, ...sampleQuestions];
-            questionBankTextarea.value = JSON.stringify(questionBank, null, 2);
-            saveToLocalStorage();
-            updateBankInfo();
-            showNotification('Sample questions added');
-        }
-
-        // Export question bank
-        function exportQuestionBank() {
-            try {
-                const data = JSON.stringify(questionBank, null, 2);
-                const blob = new Blob([data], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'question_bank.json';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                showNotification('Question bank exported');
-            } catch (e) {
-                showNotification('Error exporting question bank');
-                console.error(e);
-            }
-        }
-
-        // Import question bank from file
-        function importQuestionBank(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const bank = JSON.parse(e.target.result);
-                    if (!Array.isArray(bank)) {
-                        throw new Error('Invalid question bank format');
-                    }
-
-                    questionBank = bank;
-                    questionBankTextarea.value = JSON.stringify(questionBank, null, 2);
-                    saveToLocalStorage();
-                    updateBankInfo();
-                    showNotification('Question bank imported successfully');
-                } catch (e) {
-                    showNotification('Error importing question bank: ' + e.message);
-                    console.error(e);
-                }
-            };
-            reader.readAsText(file);
-            
-            // Reset the file input
-            event.target.value = '';
-        }
-
-        // Start a new test
-        function startTest() {
-            const quizName = document.getElementById('quizName').value || 'Practice Test';
-            let numQuestions = parseInt(document.getElementById('numQuestions').value);
-            const timeLimit = parseInt(document.getElementById('timeLimit').value) || 10;
-
-            if (questionBank.length === 0) {
-                showNotification('Question bank is empty. Please add questions first.');
-                return;
-            }
-
-            // Validate number of questions
-            if (isNaN(numQuestions) || numQuestions < 1) {
-                showNotification('Please enter a valid number of questions');
-                return;
-            }
-
-            // Cap at available questions
-            numQuestions = Math.min(numQuestions, questionBank.length);
-
-            // Select random questions
-            const selectedQuestions = [...questionBank]
-                .sort(() => 0.5 - Math.random())
-                .slice(0, numQuestions);
-
-            // Initialize test state
-            currentTest = {
-                questions: selectedQuestions,
-                answers: new Array(selectedQuestions.length).fill(null),
-                currentQuestionIndex: 0,
-                timeLimit: timeLimit * 60, // Convert to seconds
-                timeRemaining: timeLimit * 60,
-                timerInterval: null,
-                quizName: quizName,
-                viewedQuestions: new Set([0]) // Start with first question viewed
-            };
-
-            // Hide setup and show test interface
-            document.querySelector('.tab-content.active').classList.remove('active');
-            testInterface.classList.remove('hidden');
-
-            // Start timer
-            startTimer();
-
-            // Display first question
-            showQuestion(0);
-
-            // Update quiz name
-            document.getElementById('currentQuizName').textContent = quizName;
-            document.getElementById('totalQuestions').textContent = selectedQuestions.length;
-
-            // Create question grid
-            createQuestionGrid();
-        }
-
-        // Create question grid
-        function createQuestionGrid() {
-            questionGrid.innerHTML = '';
-            currentTest.questions.forEach((_, index) => {
-                const gridItem = document.createElement('div');
-                gridItem.className = 'grid-item';
-                gridItem.textContent = index + 1;
-                gridItem.setAttribute('data-index', index);
-
-                // Mark current question
-                if (index === currentTest.currentQuestionIndex) {
-                    gridItem.classList.add('current');
-                }
-
-                // Mark answered questions
-                if (currentTest.answers[index] !== null) {
-                    gridItem.classList.add('answered');
-                }
-
-                // Mark viewed questions
-                if (currentTest.viewedQuestions.has(index)) {
-                    gridItem.classList.add('viewed');
-                }
-
-                questionGrid.appendChild(gridItem);
-            });
-        }
-
-        // Start the timer
-        function startTimer() {
-            updateTimerDisplay();
-            currentTest.timerInterval = setInterval(() => {
-                currentTest.timeRemaining--;
-                if (currentTest.timeRemaining <= 0) {
-                    clearInterval(currentTest.timerInterval);
-                    submitTest();
-                    return;
-                }
-                updateTimerDisplay();
-            }, 1000);
-        }
-
-        // Update timer display
-        function updateTimerDisplay() {
-            const minutes = Math.floor(currentTest.timeRemaining / 60);
-            const seconds = currentTest.timeRemaining % 60;
-            document.getElementById('timer').textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-
-            // Update progress bar
-            const progressPercent = (1 - currentTest.timeRemaining / currentTest.timeLimit) * 100;
-            document.getElementById('progress').style.width = `${progressPercent}%`;
-        }
-
-        // Show a question
-        function showQuestion(index) {
-            if (index < 0 || index >= currentTest.questions.length) return;
-
-            currentTest.currentQuestionIndex = index;
-            currentTest.viewedQuestions.add(index);
-
-            const question = currentTest.questions[index];
-
-            // Create question HTML
-            let optionsHtml = '';
-            question.options.forEach((option, i) => {
-                const isSelected = currentTest.answers[index] === i;
-                optionsHtml += `
-                    <div class="option ${isSelected ? 'selected' : ''}" data-index="${i}">
-                        ${option}
-                    </div>
-                `;
-            });
-
-            const questionHtml = `
-                <div class="question fade-in">
-                    <h3>Question ${index + 1} of ${currentTest.questions.length}</h3>
-                    <p>${question.q}</p>
-                    <div class="options">${optionsHtml}</div>
-                </div>
-            `;
-
-            document.getElementById('question-container').innerHTML = questionHtml;
-            document.getElementById('currentQuestionNumber').textContent = index + 1;
-
-            // Update navigation buttons
-            document.getElementById('prevQuestion').disabled = index === 0;
-            document.getElementById('nextQuestion').disabled = index === currentTest.questions.length - 1;
-
-            // Update question grid
-            updateQuestionGrid();
-        }
-
-        // Update question grid
-        function updateQuestionGrid() {
-            const gridItems = questionGrid.querySelectorAll('.grid-item');
-            gridItems.forEach((item, index) => {
-                item.classList.remove('current', 'answered', 'viewed');
-                
-                if (index === currentTest.currentQuestionIndex) {
-                    item.classList.add('current');
-                }
-                
-                if (currentTest.answers[index] !== null) {
-                    item.classList.add('answered');
-                }
-                
-                if (currentTest.viewedQuestions.has(index)) {
-                    item.classList.add('viewed');
-                }
-            });
-        }
-
-        // Show previous question
-        function showPreviousQuestion() {
-            if (currentTest.currentQuestionIndex > 0) {
-                showQuestion(currentTest.currentQuestionIndex - 1);
-            }
-        }
-
-        // Show next question
-        function showNextQuestion() {
-            if (currentTest.currentQuestionIndex < currentTest.questions.length - 1) {
-                showQuestion(currentTest.currentQuestionIndex + 1);
-            }
-        }
-
-        // Confirm test submission
-        function confirmSubmitTest() {
-            const unanswered = currentTest.answers.filter(a => a === null).length;
-            let message = 'Are you sure you want to submit the test?';
-            
-            if (unanswered > 0) {
-                message = `You have ${unanswered} unanswered question${unanswered > 1 ? 's' : ''}. Are you sure you want to submit?`;
-            }
-            
-            if (confirm(message)) {
-                submitTest();
-            }
-        }
-
-        // Submit the test
-        function submitTest() {
-            // Clear timer
-            if (currentTest.timerInterval) {
-                clearInterval(currentTest.timerInterval);
-            }
-
-            // Calculate score
-            let correctCount = 0;
-            currentTest.questions.forEach((question, index) => {
-                if (currentTest.answers[index] === question.answer) {
-                    correctCount++;
-                }
-            });
-
-            const score = correctCount;
-            const total = currentTest.questions.length;
-            const percentage = Math.round((score / total) * 100);
-
-            // Create result object
-            currentResult = {
-                name: currentTest.quizName,
-                date: new Date().toLocaleString(),
-                score,
-                total,
-                percentage,
-                questions: currentTest.questions.map((q, i) => ({
-                    question: q.q,
-                    options: q.options,
-                    correctAnswer: q.answer,
-                    userAnswer: currentTest.answers[i],
-                    explanation: q.explanation,
-                    isCorrect: currentTest.answers[i] === q.answer
-                }))
-            };
-
-            // Show results
-            showResults(currentResult);
-        }
-
-        // Show test results
-        function showResults(result) {
-            testInterface.classList.add('hidden');
-            resultsInterface.classList.remove('hidden');
-
-            // Update score display
-            document.getElementById('finalScore').textContent = `${result.score}/${result.total}`;
-            document.getElementById('percentage').textContent = `${result.percentage}%`;
-            document.getElementById('resultQuizName').textContent = result.name;
-            document.getElementById('resultDate').textContent = `Date: ${result.date}`;
-
-            // Generate results details
-            renderAllResults();
-
-            // Update history
-            renderHistory();
-        }
-
-        // Render all results
-        function renderAllResults() {
-            let resultsHtml = '<div class="result-details">';
-            
-            currentResult.questions.forEach((q, i) => {
-                const isCorrect = q.userAnswer === q.correctAnswer;
-                const userAnswerText = q.userAnswer !== null ? q.options[q.userAnswer] : 'Not answered';
-                
-                resultsHtml += `
-                    <div class="result-question" data-correct="${isCorrect}">
-                        <h3>Question ${i + 1}: ${q.question}</h3>
-                        <p>Your answer: <span class="${isCorrect ? 'correct' : 'incorrect'}">${userAnswerText}</span></p>
-                        <p>Correct answer: ${q.options[q.correctAnswer]}</p>
-                        <div class="explanation">
-                            <strong>Explanation:</strong> ${q.explanation || 'No explanation provided.'}
-                        </div>
-                    </div>
-                `;
-            });
-            
-            resultsHtml += '</div>';
-            document.getElementById('results-details').innerHTML = resultsHtml;
-        }
-
-        // Filter results
-        function filterResults(filter) {
-            const allQuestions = document.querySelectorAll('.result-question');
-            
-            allQuestions.forEach(question => {
-                const isCorrect = question.getAttribute('data-correct') === 'true';
-                
-                switch(filter) {
-                    case 'all':
-                        question.style.display = 'block';
-                        break;
-                    case 'correct':
-                        question.style.display = isCorrect ? 'block' : 'none';
-                        break;
-                    case 'incorrect':
-                        question.style.display = !isCorrect ? 'block' : 'none';
-                        break;
-                }
-            });
-        }
-
-        // Save current result
-        function saveCurrentResult() {
-            if (!currentResult) return;
-
-            // Save result
-            testResults.unshift(currentResult);
-            saveToLocalStorage();
-            renderHistory();
-            showNotification('Results saved successfully');
-        }
-
-        // Review test answers
-        function reviewTest() {
-            // Already viewing results, no action needed
-            showNotification('You are currently reviewing your answers');
-        }
-
-        // Start a new test
-        function newTest() {
-            resultsInterface.classList.add('hidden');
-            document.getElementById('setup-tab').classList.add('active');
-            document.querySelector('[data-tab="setup"]').classList.add('active');
-            currentResult = null;
-        }
-
-        // Render test history
-        function renderHistory() {
-            if (testResults.length === 0) {
-                historyList.innerHTML = '<p>No test history available.</p>';
-                return;
-            }
-
-            let html = '';
-            testResults.forEach((result, index) => {
-                html += `
-                    <div class="history-item">
-                        <h3>${result.name}</h3>
-                        <p>Date: ${result.date}</p>
-                        <p>Score: ${result.score}/${result.total} (${result.percentage}%)</p>
-                        <div style="display: flex; gap: 8px; margin-top: 10px;">
-                            <button class="btn btn-secondary view-result" data-index="${index}">View Details</button>
-                            <button class="btn btn-danger delete-result" data-index="${index}">Delete</button>
-                        </div>
-                    </div>
-                `;
-            });
-
-            historyList.innerHTML = html;
-
-            // Add event listeners for dynamic buttons
-            document.querySelectorAll('.view-result').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const index = parseInt(btn.getAttribute('data-index'));
-                    showResults(testResults[index]);
-                    resultsInterface.classList.remove('hidden');
-                    document.getElementById('history-tab').classList.remove('active');
-                    document.querySelector('[data-tab="history"]').classList.remove('active');
-                });
-            });
-
-            document.querySelectorAll('.delete-result').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const index = parseInt(btn.getAttribute('data-index'));
-                    testResults.splice(index, 1);
-                    saveToLocalStorage();
-                    renderHistory();
-                    showNotification('Result deleted');
-                });
-            });
-        }
-
-        // Clear history
-        function clearHistory() {
-            if (confirm('Are you sure you want to clear all test history?')) {
+                console.error('Error loading saved data:', e);
+                savedTests = [];
                 testResults = [];
-                saveToLocalStorage();
-                renderHistory();
-                showNotification('History cleared');
             }
         }
 
-        // Export history
-        function exportHistory() {
-            try {
-                const data = JSON.stringify(testResults, null, 2);
-                const blob = new Blob([data], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'quiz_history.json';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                showNotification('History exported');
-            } catch (e) {
-                showNotification('Error exporting history');
-                console.error(e);
-            }
-        }
-
-        // Show notification
-        function showNotification(message) {
-            notification.textContent = message;
-            notification.classList.add('show');
+        function updateStats() {
+            const testsTaken = testResults.length;
+            const avgScore = testsTaken > 0 ? Math.round(testResults.reduce((sum, r) => sum + r.percentage, 0) / testsTaken) : 0;
+            const bestScore = testsTaken > 0 ? Math.max(...testResults.map(r => r.percentage)) : 0;
             
-            setTimeout(() => {
+            document.getElementById('hero-tests').textContent = testsTaken;
+            document.getElementById('hero-avg').textContent = avgScore + '%';
+            document.getElementById('hero-best').textContent = bestScore + '%';
+        }
+
+        // ================== NAVIGATION ==================
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
+            document.getElementById(screenId + '-screen').classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            const navIndex = { 'dashboard': 0, 'my-tests': 1, 'results': 2 }[screenId];
+            if (navIndex !== undefined) {
+                document.querySelectorAll('.nav-item')[navIndex].classList.add('active');
+            }
+            
+            if (screenId === 'my-tests') loadMyTests();
+            if (screenId === 'results') loadResults();
+            
+            closeMenu();
+        }
+
+        function toggleMenu() {
+            document.getElementById('menu-dropdown').classList.toggle('show');
+        }
+
+        function closeMenu() {
+            document.getElementById('menu-dropdown').classList.remove('show');
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const isDark = body.getAttribute('data-theme') === 'dark';
+            body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            document.getElementById('theme-icon').textContent = isDark ? '🌙' : '☀️';
+            localStorage.setItem('theme', isDark ? 'light' : 'dark');
+            closeMenu();
+        }
+
+        // ================== NOTIFICATIONS ==================
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const text = document.getElementById('notification-text');
+            if (!notification || !text) return;
+
+            if (window.notificationTimeout) clearTimeout(window.notificationTimeout);
+
+            text.textContent = message;
+            notification.className = `notification ${type} show`;
+
+            window.notificationTimeout = setTimeout(() => {
                 notification.classList.remove('show');
             }, 3000);
         }
 
-        // Initialize the app
-        document.addEventListener('DOMContentLoaded', init);
+        // ================== MODALS ==================
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal() {
+            document.querySelectorAll('.modal.show').forEach(modal => {
+                modal.classList.remove('show');
+            });
+            document.body.style.overflow = '';
+        }
+
+        // ================== TEST CREATION ==================
+        function copySampleJSON() {
+            navigator.clipboard.writeText(sampleJSON).then(() => {
+                showNotification('Sample JSON copied to clipboard!', 'success');
+            }).catch(() => {
+                const textarea = document.createElement('textarea');
+                textarea.value = sampleJSON;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showNotification('Sample JSON copied!', 'success');
+            });
+        }
+
+        function loadQuestions() {
+            const title = document.getElementById('test-title').value.trim();
+            const duration = parseInt(document.getElementById('test-duration').value);
+            const positiveMarks = parseFloat(document.getElementById('positive-marks').value);
+            const negativeMarks = parseFloat(document.getElementById('negative-marks').value);
+            const jsonText = document.getElementById('questions-json').value.trim();
+            forceTimeMode = document.getElementById('force-time-mode').checked;
+            forceTimeMinutes = parseInt(document.getElementById('force-time-minutes').value) || 2;
+
+            if (!title || !duration || !jsonText) {
+                showNotification('Please fill all required fields', 'error');
+                return;
+            }
+
+            // Validate force time minutes
+            if (forceTimeMode && (forceTimeMinutes < 1 || forceTimeMinutes > 10)) {
+                showNotification('Force time must be between 1 and 10 minutes', 'error');
+                return;
+            }
+
+            try {
+                const questions = JSON.parse(jsonText);
+                if (!Array.isArray(questions) || questions.length === 0) {
+                    throw new Error('Invalid format - must be array of questions');
+                }
+
+                questions.forEach((q, i) => {
+                    if (!q.question || !Array.isArray(q.options) || typeof q.correct !== 'number') {
+                        throw new Error(`Invalid question ${i + 1} - must have question, options array, and correct index`);
+                    }
+                    if (!q.explanation) {
+                        q.explanation = "No explanation provided.";
+                    }
+                });
+
+                currentTest = {
+                    id: Date.now(),
+                    title,
+                    duration,
+                    positiveMarks,
+                    negativeMarks,
+                    questions,
+                    forceTimeMode,
+                    forceTimeMinutes,
+                    created: new Date().toISOString()
+                };
+
+                showTestPreview();
+                showNotification('Test created successfully!', 'success');
+            } catch (error) {
+                showNotification('Error: ' + error.message, 'error');
+            }
+        }
+
+        function showTestPreview() {
+            showScreen('preview');
+            document.getElementById('preview-title').textContent = currentTest.title;
+            
+            const totalMarks = currentTest.questions.length * currentTest.positiveMarks;
+            const modeText = currentTest.forceTimeMode 
+                ? `Force Time Mode (${currentTest.forceTimeMinutes} min per question)` 
+                : 'Normal Mode (Free Navigation)';
+            
+            document.getElementById('test-preview-info').innerHTML = `
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 16px 0;">
+                    <div style="text-align: center; background: var(--bg-secondary); padding: 16px; border-radius: 8px;">
+                        <span style="font-size: 24px; font-weight: bold; color: var(--primary); display: block;">${currentTest.questions.length}</span>
+                        <span style="font-size: 12px; color: var(--muted);">Questions</span>
+                    </div>
+                    <div style="text-align: center; background: var(--bg-secondary); padding: 16px; border-radius: 8px;">
+                        <span style="font-size: 24px; font-weight: bold; color: var(--primary); display: block;">${currentTest.duration} min</span>
+                        <span style="font-size: 12px; color: var(--muted);">Total Duration</span>
+                    </div>
+                    <div style="text-align: center; background: var(--bg-secondary); padding: 16px; border-radius: 8px;">
+                        <span style="font-size: 24px; font-weight: bold; color: var(--primary); display: block;">${totalMarks}</span>
+                        <span style="font-size: 12px; color: var(--muted);">Total Marks</span>
+                    </div>
+                    <div style="text-align: center; background: var(--bg-secondary); padding: 16px; border-radius: 8px;">
+                        <span style="font-size: 24px; font-weight: bold; color: var(--primary); display: block;">+${currentTest.positiveMarks}/-${currentTest.negativeMarks}</span>
+                        <span style="font-size: 12px; color: var(--muted);">Marking Scheme</span>
+                    </div>
+                </div>
+                <div style="text-align: center; padding: 16px; background: ${currentTest.forceTimeMode ? 'rgba(245, 158, 11, 0.1)' : 'var(--bg-secondary)'}; border-radius: 8px; border: 1px solid ${currentTest.forceTimeMode ? 'var(--warning)' : 'var(--border)'};">
+                    <strong style="color: ${currentTest.forceTimeMode ? 'var(--warning)' : 'var(--text)'};">${modeText}</strong>
+                    ${currentTest.forceTimeMode ? '<p style="font-size: 12px; color: var(--muted); margin-top: 8px;">⚡ Unused time carries over to next question!</p>' : ''}
+                </div>
+            `;
+        }
+
+        // ================== TEST EXECUTION ==================
+        function startTest() {
+            currentQuestion = 0;
+            userAnswers = {};
+            questionStatus = {};
+            timeRemaining = currentTest.duration * 60;
+            bonusTime = 0;
+            isPaused = false;
+            questionLocked = false;
+
+            // Set force time mode settings from test config
+            forceTimeMode = currentTest.forceTimeMode;
+            forceTimeMinutes = currentTest.forceTimeMinutes || 2;
+
+            if (forceTimeMode) {
+                questionTimeRemaining = forceTimeMinutes * 60;
+            }
+
+            // Initialize question status
+            currentTest.questions.forEach((_, i) => {
+                questionStatus[i] = 'unvisited';
+            });
+
+            // Save test
+            if (!savedTests.find(t => t.id === currentTest.id)) {
+                savedTests.push(currentTest);
+                localStorage.setItem('mockTests', JSON.stringify(savedTests));
+            }
+
+            enterTestFullscreen();
+            showScreen('test');
+            loadCurrentQuestion();
+            startTimer();
+            updateProgress();
+            
+            if (forceTimeMode) {
+                document.querySelector('.test-container').classList.add('force-time-mode');
+                document.getElementById('navigation-controls').style.display = 'none';
+                document.getElementById('question-timer').style.display = 'block';
+                startQuestionTimer();
+            } else {
+                document.querySelector('.test-container').classList.remove('force-time-mode');
+                document.getElementById('navigation-controls').style.display = 'flex';
+                document.getElementById('question-timer').style.display = 'none';
+            }
+            
+            showNotification('Test started! Good luck!', 'success');
+        }
+
+        function enterTestFullscreen() {
+            const testContainer = document.querySelector('.test-container');
+            if (testContainer) testContainer.classList.add('test-fullscreen');
+            document.querySelector('.app-header').style.display = 'none';
+            document.querySelector('.bottom-nav').style.display = 'none';
+        }
+
+        function exitTestFullscreen() {
+            const testContainer = document.querySelector('.test-container');
+            if (testContainer) testContainer.classList.remove('test-fullscreen');
+            document.querySelector('.app-header').style.display = 'flex';
+            document.querySelector('.bottom-nav').style.display = 'flex';
+        }
+
+        // ================== PAUSE FUNCTIONALITY ==================
+        function togglePause() {
+            isPaused = !isPaused;
+            const pauseBtn = document.getElementById('pause-btn');
+            const overlay = document.getElementById('paused-overlay');
+            const timerEl = document.getElementById('main-timer');
+
+            if (isPaused) {
+                pauseBtn.classList.add('active');
+                pauseBtn.textContent = '▶️';
+                pauseBtn.title = 'Resume Test';
+                overlay.classList.add('show');
+                timerEl.classList.add('paused');
+                showNotification('Test paused', 'warning');
+            } else {
+                pauseBtn.classList.remove('active');
+                pauseBtn.textContent = '⏸️';
+                pauseBtn.title = 'Pause Test';
+                overlay.classList.remove('show');
+                timerEl.classList.remove('paused');
+                showNotification('Test resumed', 'success');
+            }
+        }
+
+        // ================== TIMERS ==================
+        function startTimer() {
+            clearInterval(testTimer);
+            testTimer = setInterval(() => {
+                if (isPaused) return;
+                
+                timeRemaining--;
+                updateTimerDisplay();
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(testTimer);
+                    autoSubmitTest();
+                }
+            }, 1000);
+        }
+
+        function startQuestionTimer() {
+            if (!forceTimeMode) return;
+            
+            // Add bonus time from previous question
+            const baseTime = forceTimeMinutes * 60;
+            questionTimeRemaining = baseTime + bonusTime;
+            
+            // Show bonus time indicator if there's bonus
+            const bonusIndicator = document.getElementById('bonus-time-indicator');
+            if (bonusTime > 0 && bonusIndicator) {
+                document.getElementById('bonus-time-display').textContent = bonusTime;
+                bonusIndicator.classList.add('show');
+                setTimeout(() => bonusIndicator.classList.remove('show'), 3000);
+            }
+            
+            // Reset bonus time (it's been applied)
+            bonusTime = 0;
+            
+            clearInterval(questionTimer);
+            
+            const timerElement = document.getElementById('question-timer');
+            timerElement.style.display = 'block';
+            timerElement.classList.remove('critical', 'bonus');
+            
+            // Show if there's bonus time in this question
+            if (questionTimeRemaining > baseTime) {
+                timerElement.classList.add('bonus');
+            }
+            
+            questionTimer = setInterval(() => {
+                if (isPaused || questionLocked) return;
+                
+                questionTimeRemaining--;
+                updateQuestionTimerDisplay();
+                
+                if (questionTimeRemaining <= 0) {
+                    clearInterval(questionTimer);
+                    lockCurrentQuestion();
+                    setTimeout(() => autoNextQuestion(), 1000);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            const display = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            document.getElementById('timer-display').textContent = display;
+            
+            const timerEl = document.getElementById('main-timer');
+            timerEl.classList.remove('warning', 'critical');
+            if (timeRemaining <= 300) {
+                timerEl.classList.add('critical');
+            } else if (timeRemaining <= 600) {
+                timerEl.classList.add('warning');
+            }
+        }
+
+        function updateQuestionTimerDisplay() {
+            const minutes = Math.floor(questionTimeRemaining / 60);
+            const seconds = questionTimeRemaining % 60;
+            const display = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            document.getElementById('question-timer').textContent = display;
+            
+            const timerEl = document.getElementById('question-timer');
+            if (questionTimeRemaining <= 30) {
+                timerEl.classList.add('critical');
+                timerEl.classList.remove('bonus');
+            }
+        }
+
+        function lockCurrentQuestion() {
+            questionLocked = true;
+            document.getElementById('question-container').classList.add('question-expired');
+            document.querySelectorAll('.option-item').forEach(item => {
+                item.style.pointerEvents = 'none';
+                item.style.opacity = '0.5';
+            });
+            showNotification('Time expired! Moving to next question...', 'warning');
+        }
+
+        function autoNextQuestion() {
+            if (currentQuestion < currentTest.questions.length - 1) {
+                currentQuestion++;
+                questionLocked = false;
+                loadCurrentQuestion();
+            } else {
+                autoSubmitTest();
+            }
+        }
+
+        // ================== QUESTION HANDLING ==================
+        function loadCurrentQuestion() {
+            if (!currentTest || !currentTest.questions[currentQuestion]) return;
+            
+            questionLocked = false;
+            document.getElementById('question-container').classList.remove('question-expired');
+            
+            const question = currentTest.questions[currentQuestion];
+            
+            if (questionStatus[currentQuestion] === 'unvisited') {
+                questionStatus[currentQuestion] = 'visited';
+            }
+            
+            document.getElementById('question-number').textContent = `Question ${currentQuestion + 1}`;
+            document.getElementById('question-marks').textContent = `+${currentTest.positiveMarks}, -${currentTest.negativeMarks}`;
+            document.getElementById('question-text').innerHTML = question.question.replace(/\n/g, '<br>');
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = `option-item ${userAnswers[currentQuestion] === index ? 'selected' : ''}`;
+                optionDiv.onclick = () => selectOption(index);
+                
+                optionDiv.innerHTML = `
+                    <span class="option-marker">${String.fromCharCode(65 + index)}</span>
+                    <span class="option-text">${option}</span>
+                `;
+                
+                container.appendChild(optionDiv);
+            });
+            
+            if (!forceTimeMode) {
+                document.getElementById('prev-btn').disabled = currentQuestion === 0;
+                document.getElementById('next-btn').disabled = currentQuestion === currentTest.questions.length - 1;
+            }
+            
+            if (forceTimeMode) {
+                startQuestionTimer();
+            }
+            
+            updateProgress();
+        }
+
+        function selectOption(index) {
+            if (questionLocked || isPaused) return;
+            
+            userAnswers[currentQuestion] = index;
+            questionStatus[currentQuestion] = 'answered';
+            
+            document.querySelectorAll('.option-item').forEach((item, i) => {
+                item.classList.toggle('selected', i === index);
+            });
+            
+            updateProgress();
+        }
+
+        function previousQuestion() {
+            if (forceTimeMode || currentQuestion <= 0) return;
+            currentQuestion--;
+            loadCurrentQuestion();
+        }
+
+        function nextQuestion() {
+            if (forceTimeMode || currentQuestion >= currentTest.questions.length - 1) return;
+            currentQuestion++;
+            loadCurrentQuestion();
+        }
+
+        function saveAndNext() {
+            if (isPaused) return;
+            
+            // In force time mode, save remaining time as bonus
+            if (forceTimeMode && questionTimeRemaining > 0) {
+                bonusTime = questionTimeRemaining;
+                clearInterval(questionTimer);
+            }
+            
+            if (currentQuestion < currentTest.questions.length - 1) {
+                currentQuestion++;
+                loadCurrentQuestion();
+            } else {
+                showNotification('This is the last question. Submit when ready!', 'warning');
+            }
+        }
+
+        function clearResponse() {
+            if (questionLocked || isPaused) return;
+            
+            delete userAnswers[currentQuestion];
+            if (questionStatus[currentQuestion] !== 'marked') {
+                questionStatus[currentQuestion] = 'visited';
+            }
+            
+            document.querySelectorAll('.option-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            updateProgress();
+            showNotification('Response cleared', 'success');
+        }
+
+        function markForReview() {
+            if (isPaused) return;
+            
+            questionStatus[currentQuestion] = 'marked';
+            updateProgress();
+            showNotification('Question marked for review', 'warning');
+        }
+
+        function updateProgress() {
+            if (!currentTest) return;
+            
+            const answered = Object.keys(userAnswers).length;
+            const total = currentTest.questions.length;
+            const progress = (answered / total) * 100;
+            
+            document.getElementById('progress-text').textContent = `${answered}/${total}`;
+            
+            const circle = document.getElementById('progress-circle');
+            const circumference = 2 * Math.PI * 18;
+            const offset = circumference - (progress / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+        }
+
+        // ================== QUESTION PALETTE ==================
+        function openQuestionPalette() {
+            const palette = document.getElementById('question-palette');
+            palette.innerHTML = '';
+            
+            let answered = 0, marked = 0, notAnswered = 0, unvisited = 0;
+            
+            currentTest.questions.forEach((_, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'question-grid-btn';
+                btn.textContent = i + 1;
+                
+                const status = questionStatus[i];
+                if (userAnswers[i] !== undefined) {
+                    btn.classList.add('answered');
+                    answered++;
+                } else if (status === 'marked') {
+                    btn.classList.add('marked');
+                    marked++;
+                } else if (status === 'visited') {
+                    btn.classList.add('visited');
+                    notAnswered++;
+                } else {
+                    unvisited++;
+                }
+                
+                if (i === currentQuestion) {
+                    btn.classList.add('current');
+                }
+                
+                btn.onclick = () => goToQuestion(i);
+                palette.appendChild(btn);
+            });
+            
+            document.getElementById('answered-count').textContent = answered;
+            document.getElementById('marked-count').textContent = marked;
+            document.getElementById('not-answered-count').textContent = notAnswered;
+            document.getElementById('unvisited-count').textContent = unvisited;
+            
+            openModal('palette-modal');
+        }
+
+        function goToQuestion(index) {
+            if (forceTimeMode) {
+                showNotification('Cannot navigate freely in Force Time Mode', 'warning');
+                return;
+            }
+            currentQuestion = index;
+            closeModal();
+            loadCurrentQuestion();
+        }
+
+        // ================== TEST SUBMISSION ==================
+        function confirmSubmit() {
+            if (confirm('Are you sure you want to submit the test? You cannot make changes after submission.')) {
+                submitTest();
+            }
+        }
+
+        function exitTest() {
+            if (confirm('Are you sure you want to exit? Your progress will be lost if you don\'t submit.')) {
+                clearInterval(testTimer);
+                clearInterval(questionTimer);
+                exitTestFullscreen();
+                isPaused = false;
+                document.getElementById('paused-overlay').classList.remove('show');
+                showScreen('dashboard');
+                showNotification('Test exited', 'warning');
+            }
+        }
+
+        function autoSubmitTest() {
+            clearInterval(testTimer);
+            clearInterval(questionTimer);
+            submitTest();
+            showNotification('Test auto-submitted due to time expiry!', 'warning');
+        }
+
+        function submitTest() {
+            clearInterval(testTimer);
+            clearInterval(questionTimer);
+            closeModal();
+            exitTestFullscreen();
+            isPaused = false;
+            document.getElementById('paused-overlay').classList.remove('show');
+            
+            let correctAnswers = 0;
+            let incorrectAnswers = 0;
+            let score = 0;
+            
+            currentTest.questions.forEach((question, index) => {
+                const userAnswer = userAnswers[index];
+                if (userAnswer === question.correct) {
+                    correctAnswers++;
+                    score += currentTest.positiveMarks;
+                } else if (userAnswer !== undefined) {
+                    incorrectAnswers++;
+                    score -= currentTest.negativeMarks;
+                }
+            });
+            
+            const totalMarks = currentTest.questions.length * currentTest.positiveMarks;
+            const percentage = Math.round((Math.max(0, score) / totalMarks) * 100);
+            
+            const result = {
+                testId: currentTest.id,
+                title: currentTest.title,
+                score: Math.max(0, score),
+                totalMarks,
+                percentage,
+                correct: correctAnswers,
+                incorrect: incorrectAnswers,
+                unanswered: currentTest.questions.length - correctAnswers - incorrectAnswers,
+                answers: {...userAnswers},
+                date: new Date().toISOString(),
+                forceTimeMode: currentTest.forceTimeMode
+            };
+            
+            testResults.push(result);
+            localStorage.setItem('testResults', JSON.stringify(testResults));
+            updateStats();
+            
+            showTestResults(result);
+            showNotification('Test submitted successfully!', 'success');
+        }
+
+        function showTestResults(result) {
+            showScreen('results');
+            
+            const content = document.getElementById('results-content');
+            content.innerHTML = `
+                <div class="card" style="margin-bottom: 20px;">
+                    <div class="card-header">
+                        <h2>Test Completed: ${result.title}</h2>
+                        <p>Completed on ${new Date(result.date).toLocaleString()}</p>
+                        ${result.forceTimeMode ? '<span style="color: var(--warning); font-weight: bold;">Force Time Mode</span>' : ''}
+                    </div>
+                    <div class="card-body">
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px;">
+                            <div style="text-align: center; background: var(--bg-secondary); padding: 16px; border-radius: 8px;">
+                                <span style="font-size: 24px; font-weight: bold; color: var(--primary); display: block;">${result.score}/${result.totalMarks}</span>
+                                <span style="font-size: 14px; color: var(--muted);">Score</span>
+                            </div>
+                            <div style="text-align: center; background: var(--bg-secondary); padding: 16px; border-radius: 8px;">
+                                <span style="font-size: 24px; font-weight: bold; color: var(--primary); display: block;">${result.percentage}%</span>
+                                <span style="font-size: 14px; color: var(--muted);">Percentage</span>
+                            </div>
+                            <div style="text-align: center; background: var(--success); color: white; padding: 16px; border-radius: 8px;">
+                                <span style="font-size: 24px; font-weight: bold; display: block;">${result.correct}</span>
+                                <span style="font-size: 14px;">Correct</span>
+                            </div>
+                            <div style="text-align: center; background: var(--error); color: white; padding: 16px; border-radius: 8px;">
+                                <span style="font-size: 24px; font-weight: bold; display: block;">${result.incorrect}</span>
+                                <span style="font-size: 14px;">Incorrect</span>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                            <button class="btn btn-primary" onclick="reviewTest('${result.testId}')">📝 Review Answers</button>
+                            <button class="btn btn-success" onclick="downloadResultHTML('${result.testId}')">📄 Download HTML</button>
+                            <button class="btn btn-secondary" onclick="showScreen('dashboard')">🏠 Back to Home</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ================== MY TESTS ==================
+        function loadMyTests() {
+            const content = document.getElementById('my-tests-content');
+            
+            if (savedTests.length === 0) {
+                content.innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <h3>No saved tests</h3>
+                        <p style="color: var(--muted); margin-bottom: 20px;">Create your first test to get started</p>
+                        <button class="btn btn-primary" onclick="showScreen('upload')">Create Test</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '<div style="display: flex; flex-direction: column; gap: 16px;">';
+            
+            savedTests.forEach(test => {
+                const attempts = testResults.filter(r => r.testId === test.id).length;
+                html += `
+                    <div class="card">
+                        <div class="card-body" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                            <div>
+                                <h3 style="margin: 0 0 4px 0; color: var(--primary);">${test.title}</h3>
+                                <p style="margin: 0; color: var(--muted); font-size: 14px;">
+                                    ${test.questions.length} questions • ${test.duration} min
+                                    ${test.forceTimeMode ? ' • Force Time Mode' : ''}
+                                </p>
+                                <p style="margin: 4px 0 0 0; color: var(--muted); font-size: 12px;">
+                                    Attempts: ${attempts}
+                                </p>
+                            </div>
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                <button class="btn btn-primary" style="padding: 8px 16px;" onclick="startSavedTest(${test.id})">Start</button>
+                                <button class="btn btn-danger" style="padding: 8px 16px;" onclick="deleteTest(${test.id})">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            content.innerHTML = html;
+        }
+
+        function startSavedTest(testId) {
+            currentTest = savedTests.find(t => t.id === testId);
+            if (currentTest) {
+                showTestPreview();
+            } else {
+                showNotification('Test not found', 'error');
+            }
+        }
+
+        function deleteTest(testId) {
+            if (!confirm('Delete this test? This cannot be undone.')) return;
+            
+            savedTests = savedTests.filter(t => t.id !== testId);
+            localStorage.setItem('mockTests', JSON.stringify(savedTests));
+            loadMyTests();
+            showNotification('Test deleted', 'success');
+        }
+
+        // ================== RESULTS ==================
+        function loadResults() {
+            const content = document.getElementById('results-content');
+            
+            if (testResults.length === 0) {
+                content.innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <h3>No test results yet</h3>
+                        <p style="color: var(--muted); margin-bottom: 20px;">Take a test to see your results here</p>
+                        <button class="btn btn-primary" onclick="showScreen('upload')">Create Test</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '<div style="display: flex; flex-direction: column; gap: 16px;">';
+            
+            const sortedResults = [...testResults].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            sortedResults.forEach(result => {
+                html += `
+                    <div class="card">
+                        <div class="card-body">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                                <div>
+                                    <h3 style="margin: 0 0 4px 0; color: var(--primary);">${result.title}</h3>
+                                    <p style="margin: 0; color: var(--muted); font-size: 14px;">
+                                        ${new Date(result.date).toLocaleString()}
+                                        ${result.forceTimeMode ? ' • Force Time Mode' : ''}
+                                    </p>
+                                </div>
+                                <div style="text-align: right;">
+                                    <span style="font-size: 24px; font-weight: bold; color: var(--primary);">${result.percentage}%</span>
+                                    <p style="margin: 0; color: var(--muted); font-size: 14px;">${result.score}/${result.totalMarks}</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap;">
+                                <button class="btn btn-primary" style="padding: 6px 12px; font-size: 12px;" onclick="reviewTest('${result.testId}')">Review</button>
+                                <button class="btn btn-success" style="padding: 6px 12px; font-size: 12px;" onclick="downloadResultHTML('${result.testId}')">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            content.innerHTML = html;
+        }
+
+        function reviewTest(testId) {
+            const result = testResults.find(r => r.testId == testId);
+            const test = savedTests.find(t => t.id == testId);
+            
+            if (!result || !test) {
+                showNotification('Test data not found', 'error');
+                return;
+            }
+            
+            const content = document.getElementById('results-content');
+            let html = `
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Review: ${test.title}</h2>
+                        <p>Score: ${result.score}/${result.totalMarks} (${result.percentage}%)</p>
+                        <button class="btn btn-secondary" onclick="loadResults()" style="margin-top: 8px;">← Back to Results</button>
+                    </div>
+                    <div class="card-body">
+            `;
+            
+            test.questions.forEach((question, index) => {
+                const userAnswer = result.answers[index];
+                const isCorrect = userAnswer === question.correct;
+                const isAttempted = userAnswer !== undefined;
+                
+                let statusBadge = '';
+                let statusColor = '';
+                
+                if (!isAttempted) {
+                    statusBadge = 'Unattempted';
+                    statusColor = 'var(--warning)';
+                } else if (isCorrect) {
+                    statusBadge = 'Correct';
+                    statusColor = 'var(--success)';
+                } else {
+                    statusBadge = 'Incorrect';
+                    statusColor = 'var(--error)';
+                }
+                
+                html += `
+                    <div style="margin-bottom: 24px; padding: 16px; border: 1px solid var(--border); border-radius: 8px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                            <strong style="color: var(--primary);">Q${index + 1}</strong>
+                            <span style="background: ${statusColor}; color: white; padding: 4px 12px; border-radius: 12px; font-size: 12px;">${statusBadge}</span>
+                        </div>
+                        <p style="margin-bottom: 12px;">${question.question}</p>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                `;
+                
+                question.options.forEach((option, oi) => {
+                    let optionStyle = 'padding: 8px 12px; border-radius: 6px; border: 1px solid var(--border);';
+                    
+                    if (oi === question.correct) {
+                        optionStyle += 'background: rgba(16, 185, 129, 0.1); border-color: var(--success); color: var(--success);';
+                    } else if (oi === userAnswer && !isCorrect) {
+                        optionStyle += 'background: rgba(239, 68, 68, 0.1); border-color: var(--error); color: var(--error);';
+                    }
+                    
+                    html += `
+                        <div style="${optionStyle}">
+                            ${String.fromCharCode(65 + oi)}. ${option}
+                            ${oi === question.correct ? ' ✓' : ''}
+                            ${oi === userAnswer && !isCorrect ? ' ✗ (Your answer)' : ''}
+                        </div>
+                    `;
+                });
+                
+                if (question.explanation) {
+                    html += `
+                        <div style="margin-top: 12px; padding: 12px; background: var(--bg-secondary); border-radius: 6px; border-left: 3px solid var(--primary);">
+                            <strong style="color: var(--primary);">Explanation:</strong>
+                            <p style="margin: 4px 0 0 0; color: var(--muted);">${question.explanation}</p>
+                        </div>
+                    `;
+                }
+                
+                html += `
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div></div>';
+            content.innerHTML = html;
+        }
+
+        function downloadResultHTML(testId) {
+            const result = testResults.find(r => r.testId == testId);
+            const test = savedTests.find(t => t.id == testId);
+            
+            if (!result || !test) {
+                showNotification('Test data not found', 'error');
+                return;
+            }
+            
+            const htmlContent = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Test Result: ${test.title}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .score-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin: 20px 0; }
+        .score-box { text-align: center; padding: 15px; border-radius: 8px; background: #f5f5f5; }
+        .question { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
+        .correct { background: #d4edda; border-color: #28a745; }
+        .incorrect { background: #f8d7da; border-color: #dc3545; }
+        .option { padding: 8px; margin: 4px 0; border-radius: 4px; }
+        .option.correct-option { background: #d4edda; }
+        .option.wrong-option { background: #f8d7da; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>${test.title}</h1>
+        <p>Date: ${new Date(result.date).toLocaleString()}</p>
+        <p><strong>Score: ${result.score}/${result.totalMarks} (${result.percentage}%)</strong></p>
+    </div>
+    <div class="score-grid">
+        <div class="score-box"><strong>Correct:</strong> ${result.correct}</div>
+        <div class="score-box"><strong>Incorrect:</strong> ${result.incorrect}</div>
+        <div class="score-box"><strong>Unanswered:</strong> ${result.unanswered}</div>
+        <div class="score-box"><strong>Total:</strong> ${test.questions.length}</div>
+    </div>
+    <h2>Question Analysis</h2>
+    ${test.questions.map((q, i) => {
+        const userAnswer = result.answers[i];
+        const isCorrect = userAnswer === q.correct;
+        const status = userAnswer === undefined ? 'Unattempted' : (isCorrect ? 'Correct' : 'Incorrect');
+        return `
+        <div class="question ${status.toLowerCase()}">
+            <strong>Q${i + 1}: ${status}</strong>
+            <p>${q.question}</p>
+            ${q.options.map((opt, oi) => {
+                let cls = '';
+                if (oi === q.correct) cls = 'correct-option';
+                else if (oi === userAnswer && !isCorrect) cls = 'wrong-option';
+                return `<div class="option ${cls}">${String.fromCharCode(65 + oi)}. ${opt} ${oi === q.correct ? '✓' : ''} ${oi === userAnswer && !isCorrect ? '✗' : ''}</div>`;
+            }).join('')}
+            ${q.explanation ? `<p><strong>Explanation:</strong> ${q.explanation}</p>` : ''}
+        </div>`;
+    }).join('')}
+    <p style="text-align: center; color: #666; margin-top: 40px;">Generated by Mock Test Pro</p>
+</body>
+</html>`;
+            
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${test.title.replace(/[^a-z0-9]/gi, '_')}_Result.html`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showNotification('Result downloaded!', 'success');
+        }
     </script>
 </body>
 </html>
